@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dordrone.fr/</loc></url>
-  <url><loc>https://dordrone.fr/depannage-informatique/</loc></url>
-  <url><loc>https://dordrone.fr/videosurveillance/</loc></url>
-  <url><loc>https://dordrone.fr/domotique/</loc></url>
-  <url><loc>https://dordrone.fr/drone/</loc></url>
-  <url><loc>https://dordrone.fr/assistance/</loc></url>
+  <url><loc>https://dordrone.fr/</loc><priority>1.0</priority></url>
+  <url><loc>https://dordrone.fr/depannage-informatique-sarlat/</loc><priority>0.8</priority></url>
+  <url><loc>https://dordrone.fr/videosurveillance-dordogne/</loc><priority>0.8</priority></url>
+  <url><loc>https://dordrone.fr/domotique-perigord-noir/</loc><priority>0.8</priority></url>
+  <url><loc>https://dordrone.fr/drone-inspection-perigord/</loc><priority>0.8</priority></url>
+  <url><loc>https://dordrone.fr/assistance/</loc><priority>0.8</priority></url>
+  <url><loc>https://dordrone.fr/cours-informatique-seniors/</loc><priority>0.8</priority></url>
 </urlset>
