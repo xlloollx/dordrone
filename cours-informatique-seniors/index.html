@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours d'informatique à domicile et aide aux seniors — Sarlat | DORDRONE</title>
+<meta name="description" content="Cours d'informatique à domicile et aide informatique aux seniors à Sarlat et en Périgord Noir. Récupération de données sur disque dur ou SSD en panne. 06 88 60 82 22.">
+<link rel="canonical" href="https://dordrone.fr/cours-informatique-seniors/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Cours d'informatique à domicile et aide aux seniors — Sarlat">
+<meta property="og:description" content="Apprendre chez soi, à son rythme, sans jargon. Et récupération de données sur disque en panne.">
+<meta property="og:url" content="https://dordrone.fr/cours-informatique-seniors/">
+<meta property="og:image" content="https://dordrone.fr/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service",
+ "name":"Cours d'informatique à domicile et aide aux seniors",
+ "serviceType":"Formation et assistance informatique à domicile",
+ "provider":{"@type":"LocalBusiness","name":"DORDRONE","@id":"https://dordrone.fr/#business","telephone":"+33688608222","url":"https://dordrone.fr/"},
+ "areaServed":[{"@type":"City","name":"Sarlat-la-Canéda"},{"@type":"AdministrativeArea","name":"Dordogne"},{"@type":"AdministrativeArea","name":"Corrèze"},{"@type":"AdministrativeArea","name":"Lot"}],
+ "url":"https://dordrone.fr/cours-informatique-seniors/"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Faut-il avoir des bases en informatique ?","acceptedAnswer":{"@type":"Answer","text":"Non. Je commence exactement où vous en êtes, y compris si vous n'avez jamais allumé un ordinateur seul. Il n'y a pas de question bête."}},
+ {"@type":"Question","name":"Les cours se font-ils chez moi ?","acceptedAnswer":{"@type":"Answer","text":"Oui, à votre domicile et sur votre propre matériel. C'est la façon la plus efficace d'apprendre : vous retrouvez exactement le même écran une fois seul."}},
+ {"@type":"Question","name":"Mon disque dur est en panne, les données sont-elles perdues ?","acceptedAnswer":{"@type":"Answer","text":"Pas forcément. Éteignez immédiatement la machine et ne la rallumez plus : chaque redémarrage réduit les chances. Appelez-moi avant toute manipulation."}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --matrix:#00ff41;
+    --matrix-dim:#00c832;
+    --matrix-glow:rgba(0,255,65,.35);
+    --bg:#020804;
+    --panel:rgba(2,14,6,.72);
+    --panel-border:rgba(0,255,65,.18);
+    --text:#d8ffe3;
+    --muted:#7fae8d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Orbitron','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    line-height:1.7;overflow-x:hidden;letter-spacing:.02em;
+  }
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:860px;margin:0 auto;padding:0 20px;position:relative;z-index:2;}
+
+  #matrix-canvas{position:fixed;inset:0;z-index:0;display:block;}
+  .veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 30%, rgba(2,8,4,.3) 0%, rgba(2,8,4,.82) 75%);}
+
+  header{position:sticky;top:0;z-index:100;background:rgba(2,10,5,.86);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--panel-border);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.2rem;
+    color:var(--matrix);letter-spacing:1px;text-shadow:0 0 12px var(--matrix-glow);}
+  .logo-img{width:42px;height:42px;border-radius:50%;background:#fff;padding:3px;
+    object-fit:contain;box-shadow:0 0 14px var(--matrix-glow);}
+  .logo small{display:block;font-size:.55rem;font-weight:400;color:var(--muted);letter-spacing:2px;}
+  .back{color:var(--muted);font-size:.85rem;border:1px solid var(--panel-border);
+    padding:8px 14px;border-radius:8px;transition:all .25s;white-space:nowrap;}
+  .back:hover{color:var(--matrix);border-color:var(--matrix);}
+
+  main{padding:46px 0 70px;}
+  .eyebrow{display:inline-block;border:1px solid var(--panel-border);
+    background:rgba(0,255,65,.06);color:var(--matrix);padding:6px 16px;border-radius:20px;
+    font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:18px;font-family:'Courier New',monospace;}
+  h1{font-size:2.2rem;font-weight:800;line-height:1.15;margin-bottom:16px;color:#eafff0;}
+  h1 span{color:var(--matrix);text-shadow:0 0 18px var(--matrix-glow);}
+  .lead{color:var(--muted);font-size:1.02rem;margin-bottom:34px;max-width:620px;}
+
+  .steps{display:grid;gap:14px;margin-bottom:34px;}
+  .step{display:flex;gap:16px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--panel-border);border-radius:var(--radius);padding:18px 20px;
+    backdrop-filter:blur(6px);}
+  .step .num{width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--matrix);
+    color:var(--matrix);display:flex;align-items:center;justify-content:center;font-weight:700;
+    font-family:'Courier New',monospace;box-shadow:0 0 12px rgba(0,255,65,.18);}
+  .step h3{color:#eafff0;font-size:1rem;margin-bottom:3px;font-weight:700;}
+  .step p{color:var(--muted);font-size:.92rem;}
+  .step a.tel{color:var(--matrix);font-weight:700;white-space:nowrap;}
+
+  .cta-zone{background:var(--panel);border:1px solid var(--matrix);border-radius:var(--radius);
+    padding:30px 22px;text-align:center;backdrop-filter:blur(8px);
+    box-shadow:0 0 40px rgba(0,255,65,.1), inset 0 0 30px rgba(0,255,65,.04);margin-bottom:30px;}
+  .btn-dl{display:block;width:100%;max-width:440px;margin:0 auto;
+    background:var(--matrix);color:#02180a;padding:19px 24px;border-radius:11px;
+    font-weight:800;font-size:1rem;letter-spacing:.5px;transition:all .25s;
+    box-shadow:0 0 26px var(--matrix-glow);font-family:inherit;}
+  .btn-dl:hover{transform:translateY(-3px);box-shadow:0 10px 44px var(--matrix-glow);}
+  .btn-dl .sub{display:block;font-size:.72rem;font-weight:600;opacity:.75;margin-top:3px;letter-spacing:1px;}
+  .alt-link{display:inline-block;margin-top:18px;color:var(--muted);font-size:.86rem;
+    border-bottom:1px solid var(--panel-border);padding-bottom:2px;transition:color .2s;}
+  .alt-link:hover{color:var(--matrix);border-color:var(--matrix);}
+  .fileinfo{margin-top:20px;font-size:.7rem;color:var(--muted);line-height:1.6;
+    font-family:'Courier New',monospace;word-break:break-all;}
+  .fileinfo strong{color:var(--text);font-weight:600;}
+
+  .trust{display:flex;gap:16px;align-items:flex-start;background:rgba(0,255,65,.045);
+    border:1px solid var(--panel-border);border-left:3px solid var(--matrix);
+    border-radius:var(--radius);padding:20px;margin-bottom:28px;}
+  .trust svg{width:26px;height:26px;flex:none;stroke:var(--matrix);fill:none;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(0,255,65,.5));margin-top:2px;}
+  .trust p{font-size:.92rem;color:var(--text);}
+  .trust strong{color:var(--matrix);}
+
+  .callbox{text-align:center;border:1px dashed var(--panel-border);border-radius:var(--radius);
+    padding:22px;}
+  .callbox p{color:var(--muted);font-size:.88rem;margin-bottom:8px;}
+  .callbox a{font-size:1.5rem;font-weight:800;color:var(--matrix);
+    text-shadow:0 0 16px var(--matrix-glow);letter-spacing:1px;}
+
+  footer{position:relative;z-index:2;background:rgba(1,6,3,.9);
+    border-top:1px solid var(--panel-border);color:var(--muted);
+    padding:24px 0;font-size:.78rem;text-align:center;font-family:'Courier New',monospace;}
+
+  @media (max-width:640px){
+    h1{font-size:1.65rem;}
+    .logo small{display:none;}
+    .logo{font-size:1.05rem;}
+    .cta-zone{padding:24px 16px;}
+    .btn-dl{font-size:.95rem;padding:20px 16px;}
+    .step{padding:16px;}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+
+  .prose{max-width:760px;}
+  .prose h2{font-size:1.45rem;color:var(--matrix);margin:38px 0 14px;font-weight:700;text-shadow:0 0 14px var(--matrix-glow);}
+  .prose h3{font-size:1.05rem;color:#eafff0;margin:24px 0 8px;font-weight:700;}
+  .prose p{color:var(--text);margin-bottom:14px;font-size:.96rem;}
+  .prose ul{list-style:none;margin:0 0 18px;}
+  .prose li{padding-left:22px;position:relative;margin-bottom:8px;color:var(--text);font-size:.94rem;}
+  .prose li::before{content:">";position:absolute;left:0;color:var(--matrix);font-weight:700;font-family:'Courier New',monospace;}
+  .prose strong{color:var(--matrix);}
+  .prose a{color:var(--matrix);border-bottom:1px solid rgba(0,255,65,.35);}
+  .zonebox{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);padding:22px;margin:30px 0;backdrop-filter:blur(6px);}
+  .zonebox h3{color:var(--matrix);font-size:1rem;margin-bottom:8px;}
+  .zonebox p{color:var(--muted);font-size:.9rem;margin:0;}
+  .crosslinks{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 10px;}
+  .crosslinks a{border:1px solid var(--panel-border);border-radius:9px;padding:10px 16px;font-size:.84rem;color:var(--muted);transition:all .25s;}
+  .crosslinks a:hover{border-color:var(--matrix);color:var(--matrix);}
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="veil"></div>
+<header>
+  <div class="container nav">
+    <a href="/" class="logo">
+      <img class="logo-img" src="/logo.png" alt="DORDRONE">
+      <span>DORDRONE<small>INFORMATIQUE &middot; DOMOTIQUE &middot; S&Eacute;CURIT&Eacute; &middot; DRONE</small></span>
+    </a>
+    <a href="/" class="back">&larr; Accueil</a>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <span class="eyebrow">&lt;/&gt; Apprendre et r&eacute;cup&eacute;rer</span>
+    <h1>Cours d'informatique &agrave; domicile et <span>aide aux seniors</span></h1>
+    <p class="lead">Apprendre chez soi, &agrave; son rythme, sans jargon et sans jugement. Et si les donn&eacute;es ont disparu, il est souvent encore temps de les r&eacute;cup&eacute;rer.</p>
+    <div class="prose">
+      <h2>Cours d'informatique &agrave; domicile</h2>
+      <p>Apprendre chez soi, sur son propre ordinateur, &agrave; son rythme&nbsp;: c'est la fa&ccedil;on la plus efficace de progresser. Vous retrouvez exactement le m&ecirc;me &eacute;cran, les m&ecirc;mes ic&ocirc;nes et le m&ecirc;me clavier une fois seul &mdash; ce qui n'est jamais le cas dans une salle de formation.</p>
+      <p>Je propose des <strong>cours d'informatique &agrave; domicile</strong> adapt&eacute;s &agrave; votre niveau&nbsp;: messagerie et pi&egrave;ces jointes, photos du t&eacute;l&eacute;phone vers l'ordinateur, achats en ligne en s&eacute;curit&eacute;, d&eacute;marches administratives, visioconf&eacute;rence avec la famille, ou simplement reprendre confiance avec la machine.</p>
+      <ul>
+        <li>&Agrave; votre domicile, sur votre mat&eacute;riel</li>
+        <li>Au rythme que vous choisissez, sans jargon</li>
+        <li>Notes &eacute;crites laiss&eacute;es sur place pour refaire seul</li>
+        <li>PC sous Windows, tablettes et smartphones</li>
+      </ul>
+
+      <h2>Aide informatique pour les seniors</h2>
+      <p>C'est une grande partie de mon travail, et celle que je pr&eacute;f&egrave;re. L'<strong>aide informatique aux seniors</strong> ne demande pas de comp&eacute;tences particuli&egrave;res de votre c&ocirc;t&eacute;&nbsp;: elle demande surtout de la patience du mien.</p>
+      <p>Expliquer deux fois s'il le faut, noter les &eacute;tapes sur papier, v&eacute;rifier la semaine suivante que &ccedil;a fonctionne encore. Je ne compte pas les minutes et je reste joignable apr&egrave;s la visite. Beaucoup de mes clients m'appellent d'abord pour une panne, puis pour apprendre.</p>
+      <p>Si vous appelez pour un parent &acirc;g&eacute;, sachez que je peux aussi faire le point avec vous ensuite, pour que vous sachiez o&ugrave; il en est.</p>
+
+      <h2>R&eacute;cup&eacute;ration de donn&eacute;es sur disque en panne</h2>
+      <p>Un disque qui claque, qui n'est plus reconnu, un ordinateur tomb&eacute; ou noy&eacute;&nbsp;: tant que rien n'a &eacute;t&eacute; tent&eacute; dans le d&eacute;sordre, il reste souvent beaucoup &agrave; sauver. Je pratique la <strong>r&eacute;cup&eacute;ration de donn&eacute;es</strong> sur <strong>disque dur</strong> et <strong>SSD</strong>&nbsp;: photos de famille, documents, comptabilit&eacute;.</p>
+      <h3>Le r&eacute;flexe qui change tout</h3>
+      <p>D&egrave;s que vous entendez un bruit anormal ou que des fichiers disparaissent&nbsp;: <strong>&eacute;teignez la machine et ne la rallumez plus</strong>. Chaque red&eacute;marrage r&eacute;duit les chances de r&eacute;cup&eacute;ration, et les logiciels miracle t&eacute;l&eacute;charg&eacute;s dans l'urgence font souvent plus de d&eacute;g&acirc;ts que la panne elle-m&ecirc;me. Appelez-moi avant de bricoler.</p>
+      <p>Une fois vos donn&eacute;es r&eacute;cup&eacute;r&eacute;es, je mets en place une <strong>sauvegarde</strong> automatique pour que &ccedil;a n'arrive plus.</p>
+
+      <h2>Combien &ccedil;a co&ucirc;te&nbsp;?</h2>
+      <p>Je vous annonce le tarif avant de commencer, et je vous dis honn&ecirc;tement quand une intervention n'en vaut pas la peine. Appelez-moi, on en parle&nbsp;: le diagnostic au t&eacute;l&eacute;phone ne co&ucirc;te rien.</p>
+</div>
+    <div class="zonebox">
+      <h3>Zone d'intervention</h3>
+      <p>Sarlat-la-Can&eacute;da, Saint-Geni&egrave;s, Salignac-Eyvigues, Montignac-Lascaux, Terrasson,
+      Domme, La Roque-Gageac, Beynac, Souillac, Gourdon et le P&eacute;rigord Noir.
+      &Eacute;galement la Corr&egrave;ze (Brive) et le Lot.</p>
+    </div>
+    <div class="callbox">
+      <p>Envie d'apprendre, ou donn&eacute;es &agrave; r&eacute;cup&eacute;rer&nbsp;? Appelez-moi.</p>
+      <a href="tel:+33688608222">06 88 60 82 22</a>
+    </div>
+    <div class="crosslinks">
+      <a href="/depannage-informatique-sarlat/">D&eacute;pannage informatique</a>
+      <a href="/videosurveillance-dordogne/">Vid&eacute;osurveillance</a>
+      <a href="/domotique-perigord-noir/">Domotique</a>
+      <a href="/drone-inspection-perigord/">Drone</a>
+      <a href="/assistance/">Assistance &agrave; distance</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    DORDRONE &mdash; Gonzalo Miguez &middot; Sarlat (24) &middot; Brive (19) &middot; Lot (46)<br>
+    <a href="mailto:dordrone.2446@gmail.com">dordrone.2446@gmail.com</a> &middot; <a href="/">dordrone.fr</a>
+  </div>
+</footer>
+<script>
+(function(){const c=document.getElementById('matrix-canvas'),x=c.getContext('2d');
+const ch='アイウエオカキクケコサシスセソタチツテトナニヌネノ01DORDRONE<>/#$%&';let cols,drops,fs=16;
+function rs(){c.width=innerWidth;c.height=innerHeight;cols=Math.floor(c.width/fs);
+drops=Array(cols).fill(0).map(()=>Math.floor(Math.random()*c.height/fs));}
+rs();addEventListener('resize',rs);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function d(){x.fillStyle='rgba(2,8,4,0.08)';x.fillRect(0,0,c.width,c.height);
+x.font=fs+"px 'Courier New', monospace";
+for(let i=0;i<cols;i++){const k=ch[Math.floor(Math.random()*ch.length)];
+const px=i*fs,py=drops[i]*fs;x.fillStyle=Math.random()>0.975?'#c8ffd8':'rgba(0,255,65,0.45)';
+x.fillText(k,px,py);if(py>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++;}}
+if(!red){setInterval(d,55);}else{x.fillStyle='#020804';x.fillRect(0,0,c.width,c.height);}})();
+</script>
+</body>
+</html>
