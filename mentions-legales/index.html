@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentions légales — DORDRONE, Saint-Geniès (24)</title>
+<meta name="description" content="Mentions légales de dordrone.fr : éditeur, SIRET, adresse, hébergeur, propriété intellectuelle et médiation de la consommation.">
+<link rel="canonical" href="https://dordrone.fr/mentions-legales/">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --matrix:#00ff41;
+    --matrix-dim:#00c832;
+    --matrix-glow:rgba(0,255,65,.35);
+    --bg:#020804;
+    --panel:rgba(2,14,6,.72);
+    --panel-border:rgba(0,255,65,.18);
+    --text:#d8ffe3;
+    --muted:#7fae8d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Orbitron','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);
+    line-height:1.7;overflow-x:hidden;letter-spacing:.02em;
+  }
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:860px;margin:0 auto;padding:0 20px;position:relative;z-index:2;}
+
+  #matrix-canvas{position:fixed;inset:0;z-index:0;display:block;}
+  .veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 30%, rgba(2,8,4,.3) 0%, rgba(2,8,4,.82) 75%);}
+
+  header{position:sticky;top:0;z-index:100;background:rgba(2,10,5,.86);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--panel-border);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.2rem;
+    color:var(--matrix);letter-spacing:1px;text-shadow:0 0 12px var(--matrix-glow);}
+  .logo-img{width:42px;height:42px;border-radius:50%;background:#fff;padding:3px;
+    object-fit:contain;box-shadow:0 0 14px var(--matrix-glow);}
+  .logo small{display:block;font-size:.55rem;font-weight:400;color:var(--muted);letter-spacing:2px;}
+  .back{color:var(--muted);font-size:.85rem;border:1px solid var(--panel-border);
+    padding:8px 14px;border-radius:8px;transition:all .25s;white-space:nowrap;}
+  .back:hover{color:var(--matrix);border-color:var(--matrix);}
+
+  main{padding:46px 0 70px;}
+  .eyebrow{display:inline-block;border:1px solid var(--panel-border);
+    background:rgba(0,255,65,.06);color:var(--matrix);padding:6px 16px;border-radius:20px;
+    font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:18px;font-family:'Courier New',monospace;}
+  h1{font-size:2.2rem;font-weight:800;line-height:1.15;margin-bottom:16px;color:#eafff0;}
+  h1 span{color:var(--matrix);text-shadow:0 0 18px var(--matrix-glow);}
+  .lead{color:var(--muted);font-size:1.02rem;margin-bottom:34px;max-width:620px;}
+
+  .steps{display:grid;gap:14px;margin-bottom:34px;}
+  .step{display:flex;gap:16px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--panel-border);border-radius:var(--radius);padding:18px 20px;
+    backdrop-filter:blur(6px);}
+  .step .num{width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--matrix);
+    color:var(--matrix);display:flex;align-items:center;justify-content:center;font-weight:700;
+    font-family:'Courier New',monospace;box-shadow:0 0 12px rgba(0,255,65,.18);}
+  .step h3{color:#eafff0;font-size:1rem;margin-bottom:3px;font-weight:700;}
+  .step p{color:var(--muted);font-size:.92rem;}
+  .step a.tel{color:var(--matrix);font-weight:700;white-space:nowrap;}
+
+  .cta-zone{background:var(--panel);border:1px solid var(--matrix);border-radius:var(--radius);
+    padding:30px 22px;text-align:center;backdrop-filter:blur(8px);
+    box-shadow:0 0 40px rgba(0,255,65,.1), inset 0 0 30px rgba(0,255,65,.04);margin-bottom:30px;}
+  .btn-dl{display:block;width:100%;max-width:440px;margin:0 auto;
+    background:var(--matrix);color:#02180a;padding:19px 24px;border-radius:11px;
+    font-weight:800;font-size:1rem;letter-spacing:.5px;transition:all .25s;
+    box-shadow:0 0 26px var(--matrix-glow);font-family:inherit;}
+  .btn-dl:hover{transform:translateY(-3px);box-shadow:0 10px 44px var(--matrix-glow);}
+  .btn-dl .sub{display:block;font-size:.72rem;font-weight:600;opacity:.75;margin-top:3px;letter-spacing:1px;}
+  .alt-link{display:inline-block;margin-top:18px;color:var(--muted);font-size:.86rem;
+    border-bottom:1px solid var(--panel-border);padding-bottom:2px;transition:color .2s;}
+  .alt-link:hover{color:var(--matrix);border-color:var(--matrix);}
+  .fileinfo{margin-top:20px;font-size:.7rem;color:var(--muted);line-height:1.6;
+    font-family:'Courier New',monospace;word-break:break-all;}
+  .fileinfo strong{color:var(--text);font-weight:600;}
+
+  .trust{display:flex;gap:16px;align-items:flex-start;background:rgba(0,255,65,.045);
+    border:1px solid var(--panel-border);border-left:3px solid var(--matrix);
+    border-radius:var(--radius);padding:20px;margin-bottom:28px;}
+  .trust svg{width:26px;height:26px;flex:none;stroke:var(--matrix);fill:none;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(0,255,65,.5));margin-top:2px;}
+  .trust p{font-size:.92rem;color:var(--text);}
+  .trust strong{color:var(--matrix);}
+
+  .callbox{text-align:center;border:1px dashed var(--panel-border);border-radius:var(--radius);
+    padding:22px;}
+  .callbox p{color:var(--muted);font-size:.88rem;margin-bottom:8px;}
+  .callbox a{font-size:1.5rem;font-weight:800;color:var(--matrix);
+    text-shadow:0 0 16px var(--matrix-glow);letter-spacing:1px;}
+
+  footer{position:relative;z-index:2;background:rgba(1,6,3,.9);
+    border-top:1px solid var(--panel-border);color:var(--muted);
+    padding:24px 0;font-size:.78rem;text-align:center;font-family:'Courier New',monospace;}
+
+  @media (max-width:640px){
+    h1{font-size:1.65rem;}
+    .logo small{display:none;}
+    .logo{font-size:1.05rem;}
+    .cta-zone{padding:24px 16px;}
+    .btn-dl{font-size:.95rem;padding:20px 16px;}
+    .step{padding:16px;}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+
+  .prose{max-width:760px;}
+  .prose h2{font-size:1.45rem;color:var(--matrix);margin:38px 0 14px;font-weight:700;text-shadow:0 0 14px var(--matrix-glow);}
+  .prose h3{font-size:1.05rem;color:#eafff0;margin:24px 0 8px;font-weight:700;}
+  .prose p{color:var(--text);margin-bottom:14px;font-size:.96rem;}
+  .prose ul{list-style:none;margin:0 0 18px;}
+  .prose li{padding-left:22px;position:relative;margin-bottom:8px;color:var(--text);font-size:.94rem;}
+  .prose li::before{content:">";position:absolute;left:0;color:var(--matrix);font-weight:700;font-family:'Courier New',monospace;}
+  .prose strong{color:var(--matrix);}
+  .prose a{color:var(--matrix);border-bottom:1px solid rgba(0,255,65,.35);}
+  .zonebox{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);padding:22px;margin:30px 0;backdrop-filter:blur(6px);}
+  .zonebox h3{color:var(--matrix);font-size:1rem;margin-bottom:8px;}
+  .zonebox p{color:var(--muted);font-size:.9rem;margin:0;}
+  .crosslinks{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 10px;}
+  .crosslinks a{border:1px solid var(--panel-border);border-radius:9px;padding:10px 16px;font-size:.84rem;color:var(--muted);transition:all .25s;}
+  .crosslinks a:hover{border-color:var(--matrix);color:var(--matrix);}
+
+  .prose{max-width:760px;}
+  .prose h2{font-size:1.3rem;color:var(--matrix);margin:34px 0 12px;font-weight:700;text-shadow:0 0 14px var(--matrix-glow);}
+  .prose h3{font-size:1rem;color:#eafff0;margin:22px 0 8px;font-weight:700;}
+  .prose p{color:var(--text);margin-bottom:12px;font-size:.93rem;}
+  .prose ul{list-style:none;margin:0 0 16px;}
+  .prose li{padding-left:22px;position:relative;margin-bottom:7px;color:var(--text);font-size:.92rem;}
+  .prose li::before{content:">";position:absolute;left:0;color:var(--matrix);font-weight:700;font-family:'Courier New',monospace;}
+  .prose strong{color:var(--matrix);}
+  .prose a{color:var(--matrix);border-bottom:1px solid rgba(0,255,65,.35);}
+  .prose table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.9rem;}
+  .prose th,.prose td{text-align:left;padding:9px 12px;border:1px solid var(--panel-border);color:var(--text);}
+  .prose th{color:var(--matrix);background:rgba(0,255,65,.05);width:34%;}
+  .maj{color:var(--muted);font-size:.8rem;margin-top:30px;font-family:'Courier New',monospace;}
+</style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="veil"></div>
+<header>
+  <div class="container nav">
+    <a href="/" class="logo">
+      <img class="logo-img" src="/logo.png" alt="DORDRONE, informatique et drone en P&eacute;rigord">
+      <span>DORDRONE<small>INFORMATIQUE &middot; DOMOTIQUE &middot; S&Eacute;CURIT&Eacute; &middot; DRONE</small></span>
+    </a>
+    <a href="/" class="back">&larr; Accueil</a>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <span class="eyebrow">&lt;/&gt; Informations l&eacute;gales</span>
+    <h1>Mentions <span>l&eacute;gales</span></h1>
+    <div class="prose">
+
+      <h2>&Eacute;diteur du site</h2>
+      <table>
+        <tr><th>D&eacute;nomination</th><td>DORDRONE &mdash; Gonzalo Miguez Norona, entrepreneur individuel</td></tr>
+        <tr><th>Adresse</th><td>248 route de la M&eacute;relie, 24590 Saint-Geni&egrave;s, France</td></tr>
+        <tr><th>SIRET</th><td>488 447 046 00035</td></tr>
+        <tr><th>SIREN</th><td>488 447 046</td></tr>
+        <tr><th>T&eacute;l&eacute;phone</th><td><a href="tel:+33688608222">06 88 60 82 22</a></td></tr>
+        <tr><th>E-mail</th><td><a href="mailto:dordrone.2446@gmail.com">dordrone.2446@gmail.com</a></td></tr>
+        <tr><th>TVA</th><td>Non applicable, article 293 B du Code g&eacute;n&eacute;ral des imp&ocirc;ts (franchise en base)</td></tr>
+        <tr><th>Directeur de publication</th><td>Gonzalo Miguez Norona</td></tr>
+      </table>
+
+      <h2>H&eacute;bergement</h2>
+      <p>Le site est h&eacute;berg&eacute; par <strong>GitHub, Inc.</strong> (service GitHub Pages),
+      88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, &Eacute;tats-Unis &mdash;
+      <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</p>
+      <p>Le nom de domaine est enregistr&eacute; aupr&egrave;s d'<strong>OVH SAS</strong>,
+      2 rue Kellermann, 59100 Roubaix, France.</p>
+
+      <h2>Activit&eacute;</h2>
+      <p>D&eacute;pannage et maintenance informatique, installation de syst&egrave;mes de
+      vid&eacute;osurveillance, domotique, prises de vues a&eacute;riennes par drone et montage vid&eacute;o.
+      Interventions en Dordogne, Corr&egrave;ze et Lot.</p>
+
+      <h2>Activit&eacute; drone</h2>
+      <p>Les vols sont r&eacute;alis&eacute;s dans le cadre de la r&eacute;glementation europ&eacute;enne et
+      fran&ccedil;aise applicable aux a&eacute;ronefs sans &eacute;quipage &agrave; bord, avec exploitant
+      enregistr&eacute; aupr&egrave;s de la DGAC et assurance responsabilit&eacute; civile a&eacute;ronef.
+      Les vols en zone peupl&eacute;e font l'objet des d&eacute;clarations pr&eacute;alables exig&eacute;es.</p>
+
+      <h2>Propri&eacute;t&eacute; intellectuelle</h2>
+      <p>L'ensemble du contenu de ce site &mdash; textes, logo, photographies, vid&eacute;os et
+      &eacute;l&eacute;ments graphiques &mdash; est la propri&eacute;t&eacute; exclusive de DORDRONE, sauf mention
+      contraire. Toute reproduction ou r&eacute;utilisation, totale ou partielle, sans autorisation
+      &eacute;crite pr&eacute;alable est interdite.</p>
+      <p>Les images a&eacute;riennes r&eacute;alis&eacute;es pour un client lui sont c&eacute;d&eacute;es selon les termes
+      convenus au devis. DORDRONE se r&eacute;serve le droit de les utiliser &agrave; des fins de
+      d&eacute;monstration, sauf opposition expresse du client.</p>
+
+      <h2>Responsabilit&eacute;</h2>
+      <p>Les informations publi&eacute;es sur ce site sont donn&eacute;es &agrave; titre indicatif et peuvent
+      &ecirc;tre modifi&eacute;es &agrave; tout moment. DORDRONE s'efforce d'en assurer l'exactitude mais ne
+      saurait &ecirc;tre tenu responsable des erreurs, omissions, ou de l'indisponibilit&eacute;
+      temporaire du site.</p>
+      <p>Les liens vers des sites tiers sont fournis par commodit&eacute;. DORDRONE n'exerce aucun
+      contr&ocirc;le sur leur contenu et d&eacute;cline toute responsabilit&eacute; &agrave; leur &eacute;gard.</p>
+
+      <h2>M&eacute;diation de la consommation</h2>
+      <p>Conform&eacute;ment &agrave; l'article L.612-1 du Code de la consommation, tout consommateur a le
+      droit de recourir gratuitement &agrave; un m&eacute;diateur de la consommation en vue de la r&eacute;solution
+      amiable d'un litige, apr&egrave;s avoir tent&eacute; de r&eacute;soudre le diff&eacute;rend directement par une
+      r&eacute;clamation &eacute;crite. Contactez-moi d'abord au 06 88 60 82 22 ou par e-mail&nbsp;: je pr&eacute;f&egrave;re
+      toujours r&eacute;gler les choses simplement.</p>
+
+      <h2>Donn&eacute;es personnelles</h2>
+      <p>Le traitement des donn&eacute;es collect&eacute;es via le formulaire de devis est d&eacute;crit sur la page
+      <a href="/confidentialite/">Politique de confidentialit&eacute;</a>.</p>
+
+      <p class="maj">Derni&egrave;re mise &agrave; jour : 13 d&eacute;cembre 2026</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    DORDRONE &mdash; Gonzalo Miguez &middot; Sarlat (24) &middot; Brive (19) &middot; Lot (46)<br>
+    <a href="mailto:dordrone.2446@gmail.com">dordrone.2446@gmail.com</a> &middot;
+    <a href="/mentions-legales/">Mentions l&eacute;gales</a> &middot;
+    <a href="/confidentialite/">Confidentialit&eacute;</a>
+  </div>
+</footer>
+<script>
+(function(){const c=document.getElementById('matrix-canvas'),x=c.getContext('2d');
+const ch='\u30a2\u30a4\u30a6\u30a8\u30aa01DORDRONE<>/#$%&';let cols,drops,fs=16;
+function rs(){c.width=innerWidth;c.height=innerHeight;cols=Math.floor(c.width/fs);
+drops=Array(cols).fill(0).map(()=>Math.floor(Math.random()*c.height/fs));}
+rs();addEventListener('resize',rs);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function d(){x.fillStyle='rgba(2,8,4,0.08)';x.fillRect(0,0,c.width,c.height);
+x.font=fs+"px 'Courier New', monospace";
+for(let i=0;i<cols;i++){const k=ch[Math.floor(Math.random()*ch.length)];
+const px=i*fs,py=drops[i]*fs;x.fillStyle=Math.random()>0.975?'#c8ffd8':'rgba(0,255,65,0.35)';
+x.fillText(k,px,py);if(py>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++;}}
+if(!red){setInterval(d,60);}else{x.fillStyle='#020804';x.fillRect(0,0,c.width,c.height);}})();
+</script>
+</body>
+</html>
