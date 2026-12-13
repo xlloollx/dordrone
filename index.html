@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DORDRONE — Informatique, Domotique & Vidéosurveillance</title>
+<title>DORDRONE — Dépannage informatique, vidéosurveillance, domotique & drone à Sarlat</title>
 <meta name="description" content="DORDRONE — dépannage informatique à domicile, vidéosurveillance, domotique et prises de vues par drone à Sarlat, en Périgord Noir, en Corrèze et dans le Lot. Devis gratuit, 06 88 60 82 22.">
 <link rel="canonical" href="https://dordrone.fr/">
 <meta property="og:type" content="website">
@@ -57,6 +57,70 @@
    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Installation de cam\u00e9ras de vid\u00e9osurveillance","url":"https://dordrone.fr/videosurveillance-dordogne/"}},
    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Domotique et maison connect\u00e9e","url":"https://dordrone.fr/domotique-perigord-noir/"}},
    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Photo et vid\u00e9o a\u00e9rienne par drone","url":"https://dordrone.fr/drone-inspection-perigord/"}}
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Dans quelles communes intervenez-vous ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "J'interviens à Sarlat-la-Canéda, Saint-Geniès, Salignac-Eyvigues, Montignac-Lascaux, Terrasson, Domme, La Roque-Gageac, Beynac, Souillac et dans tout le Périgord Noir. Je me déplace aussi en Corrèze (Brive) et dans le Lot (Gourdon). Si votre commune n'est pas citée, appelez-moi : c'est souvent possible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sous quel délai intervenez-vous ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Je réponds à toute demande sous 24 heures ouvrées. Pour un dépannage informatique urgent, l'intervention se fait généralement sous 48 heures, et parfois le jour même si je suis déjà dans votre secteur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Le devis est-il payant ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. Le devis est gratuit et sans engagement, et le diagnostic par téléphone ne coûte rien non plus. Je vous annonce toujours le tarif avant de commencer, et je vous dis honnêtement quand une réparation n'en vaut pas la peine."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Travaillez-vous pour les particuliers et les professionnels ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Les deux. Particuliers, gîtes et chambres d'hôtes, artisans, commerces et petites entreprises. Les prestations drone s'adressent aussi aux agences immobilières et aux professionnels du bâtiment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Peut-on installer une caméra sans internet sur place ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Pour une résidence secondaire, une grange ou un terrain sans box, j'installe une caméra 4G autonome : elle utilise une carte SIM et vous consultez les images depuis votre smartphone, où que vous soyez. C'est la solution la plus fréquente pour surveiller un bien isolé en Périgord Noir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Réparez-vous les Mac ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. Je travaille uniquement sur les ordinateurs PC sous Windows, fixes et portables. Je préfère être clair plutôt que de vous faire perdre du temps."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Peut-on être dépanné sans déplacement ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, quand le problème est logiciel. Je peux prendre la main sur votre ordinateur à distance, avec votre accord et un mot de passe affiché sur votre écran. Voir la page Assistance à distance."
+   }
+  }
  ]
 }
 </script>
@@ -405,6 +469,27 @@
     font-family:'Courier New',monospace;
   }
 
+
+  .faq-item{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);
+    margin-bottom:12px;overflow:hidden;backdrop-filter:blur(6px);}
+  .faq-item summary{padding:17px 20px;cursor:pointer;color:#eafff0;font-weight:700;font-size:.97rem;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+";color:var(--matrix);font-size:1.4rem;font-weight:400;flex:none;}
+  .faq-item[open] summary::after{content:"\2212";}
+  .faq-item summary:hover{color:var(--matrix);}
+  .faq-item .faq-a{padding:0 20px 18px;color:var(--muted);font-size:.93rem;line-height:1.75;}
+  .avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;}
+  .avis{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);
+    padding:22px;backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:12px;}
+  .avis .etoiles{color:var(--matrix);letter-spacing:3px;font-size:.95rem;}
+  .avis p{color:var(--text);font-size:.93rem;font-style:italic;margin:0;flex:1;}
+  .avis .src{color:var(--muted);font-size:.76rem;font-family:'Courier New',monospace;}
+  .avis-note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px;}
+  .avis-note a{color:var(--matrix);border-bottom:1px solid rgba(0,255,65,.35);}
+  .horaires{margin-top:4px;}
+  .horaires td{color:var(--muted);font-size:.88rem;padding:2px 14px 2px 0;}
+  .horaires td:last-child{color:var(--text);}
   @media (max-width:860px){
     .nav{position:relative;}
     nav ul{display:none;}
@@ -459,6 +544,7 @@
         <li><a href="#why">Pourquoi nous</a></li>
         <li><a href="#zone">Zone d'intervention</a></li>
         <li><a href="/assistance">Assistance</a></li>
+        <li><a href="#avis">Avis</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -547,6 +633,7 @@
         <ul>
           <li>Étude et pose de caméras</li>
           <li>Alarmes &amp; contrôle à distance</li>
+          <li>Caméra 4G autonome, sans internet sur place</li>
           <li>Vision nocturne &amp; extérieur</li>
           <li>Suivi &amp; maintenance</li>
         </ul>
@@ -614,6 +701,88 @@
   </div>
 </section>
 
+<section class="section" id="avis">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Ils m'ont fait confiance</span>
+      <h2>Ce que disent mes clients</h2>
+      <p>Avis publiés sur ma fiche Google, reproduits ici tels quels.</p>
+    </div>
+    <div class="avis-grid">
+        <div class="avis">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« un super pro qui connait son métier par cœur et qui est toujours disponible dans les moments où on a besoin de son savoir. »</p>
+          <div class="src">Avis Google · il y a 4 jours</div>
+        </div>
+        <div class="avis">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« Très satisfait de l'intervention de M. Gonzalo, Dordrône. »</p>
+          <div class="src">Avis Google · il y a 2 semaines</div>
+        </div>
+        <div class="avis">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« Vraiment très sérieux, très professionnel, gagne à être connu. »</p>
+          <div class="src">Avis Google · il y a 3 semaines</div>
+        </div>
+        <div class="avis">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« Professionnel, à l'écoute et très agréable. Un contact qui s'est très bien passé. Le résultat a été au-delà de mes espérances. »</p>
+          <div class="src">Avis Google · il y a 1 mois</div>
+        </div>
+        <div class="avis">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« Réactif, sérieux, belles images 4K pour mon client. Merci. »</p>
+          <div class="src">Avis Google · il y a 1 mois</div>
+        </div>
+        <div class="avis">
+          <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+          <p>« Efficace, professionnel et rapide. Des connaissances en informatique et tout autres outils numériques extraordinaires ! Merci beaucoup ! »</p>
+          <div class="src">Avis Google · il y a 1 mois</div>
+        </div>
+    </div>
+    <p class="avis-note">Vous avez fait appel à moi ? <a href="https://www.google.com/search?q=DorDrone+Sarlat" target="_blank" rel="noopener">Laisser un avis sur Google</a> — ça m'aide énormément.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Vous vous demandez peut-être…</h2>
+    </div>
+    <div style="max-width:780px;margin:0 auto;">
+      <details class="faq-item">
+        <summary>Dans quelles communes intervenez-vous ?</summary>
+        <div class="faq-a">J'interviens à Sarlat-la-Canéda, Saint-Geniès, Salignac-Eyvigues, Montignac-Lascaux, Terrasson, Domme, La Roque-Gageac, Beynac, Souillac et dans tout le Périgord Noir. Je me déplace aussi en Corrèze (Brive) et dans le Lot (Gourdon). Si votre commune n'est pas citée, appelez-moi : c'est souvent possible.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Sous quel délai intervenez-vous ?</summary>
+        <div class="faq-a">Je réponds à toute demande sous 24 heures ouvrées. Pour un dépannage informatique urgent, l'intervention se fait généralement sous 48 heures, et parfois le jour même si je suis déjà dans votre secteur.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Le devis est-il payant ?</summary>
+        <div class="faq-a">Non. Le devis est gratuit et sans engagement, et le diagnostic par téléphone ne coûte rien non plus. Je vous annonce toujours le tarif avant de commencer, et je vous dis honnêtement quand une réparation n'en vaut pas la peine.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Travaillez-vous pour les particuliers et les professionnels ?</summary>
+        <div class="faq-a">Les deux. Particuliers, gîtes et chambres d'hôtes, artisans, commerces et petites entreprises. Les prestations drone s'adressent aussi aux agences immobilières et aux professionnels du bâtiment.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Peut-on installer une caméra sans internet sur place ?</summary>
+        <div class="faq-a">Oui. Pour une résidence secondaire, une grange ou un terrain sans box, j'installe une caméra 4G autonome : elle utilise une carte SIM et vous consultez les images depuis votre smartphone, où que vous soyez. C'est la solution la plus fréquente pour surveiller un bien isolé en Périgord Noir.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Réparez-vous les Mac ?</summary>
+        <div class="faq-a">Non. Je travaille uniquement sur les ordinateurs PC sous Windows, fixes et portables. Je préfère être clair plutôt que de vous faire perdre du temps.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Peut-on être dépanné sans déplacement ?</summary>
+        <div class="faq-a">Oui, quand le problème est logiciel. Je peux prendre la main sur votre ordinateur à distance, avec votre accord et un mot de passe affiché sur votre écran. Voir la page Assistance à distance.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="contact">
   <div class="container contact-wrap">
     <div class="contact-info">
@@ -645,6 +814,17 @@
           </svg>
         </div>
         <div><h4>Zone</h4><p>Sarlat (24) · Brive (19) · Lot (46)</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </div>
+        <div><h4>Horaires</h4>
+          <table class="horaires">
+            <tr><td>Lundi &ndash; vendredi</td><td>09:00 &ndash; 13:00 &middot; 14:00 &ndash; 17:00</td></tr>
+            <tr><td>Samedi, dimanche</td><td>Ferm&eacute;</td></tr>
+          </table>
+        </div>
       </div>
       <div class="socials">
         <a href="https://www.instagram.com/dordrone/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -746,7 +926,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 DORDRONE. Tous droits réservés.</span>
+      <span>© 2026 DORDRONE. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></span>
       <span>[ system: online ]</span>
     </div>
   </div>
